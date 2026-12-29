@@ -1,38 +1,116 @@
-![Velora Ladies Salon](./public/images/thumbnail.png)
+<div align="center">
+
+<img src="./public/images/thumbnail.png" alt="Velora Ladies Salon on laptop and mobile" width="100%">
 
 # Velora Ladies Salon
 
-A website for a ladies' salon in Kandy, Sri Lanka, with online appointment booking and an admin portal.
+**Where Beauty Meets Confidence**
 
-> **Sample project.** All business details, prices, contacts and reviews are dummy data. For demo use only.
+A salon website with online appointment booking and an admin portal.
+
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0F172A?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8)
+![React Router](https://img.shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+
+[Features](#features) • [Screenshots](#screenshots) • [Booking flow](#booking-flow) • [Getting started](#getting-started)
+
+</div>
+
+> [!NOTE]
+> This is a sample project. All business details, prices, contacts and reviews are dummy data.
+
+---
 
 ## Features
 
-**Customers**
-- Home, Services, About Us and Contact pages
-- Online booking by service, stylist, date and time slot (no account needed)
-- Booking reference number and downloadable PDF confirmation with a QR code
-- Responsive layout, with reduced-motion support
+<table>
+<tr>
+<th width="50%">For customers</th>
+<th width="50%">For salon staff</th>
+</tr>
+<tr>
+<td valign="top">
 
-**Salon staff**
-- Secure admin login and dashboard
-- Confirm, complete, reschedule and cancel appointments
-- Manage services, prices, stylists, working hours and blocked dates
-- Read contact form messages
-- Scan a booking QR code to open its details
+- Home, Services, About Us and Contact pages
+- Book by service, stylist, date and time
+- No account needed
+- PDF confirmation with a QR code
+- Responsive, with reduced-motion support
+
+</td>
+<td valign="top">
+
+- Admin login and dashboard
+- Confirm, complete, reschedule and cancel bookings
+- Manage services, prices and stylists
+- Set working hours and blocked dates
+- Read messages and scan booking QR codes
+
+</td>
+</tr>
+</table>
+
+## Screenshots
+
+### Website
+![Home page on desktop](./public/images/home-desktop.png)
+
+### Admin dashboard
+![Admin dashboard](./public/images/admin-dashboard.png)
+
+### Mobile
+<p align="center">
+  <img src="./public/images/home-mobile.png" alt="Home page on mobile" width="300">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="./public/images/admin-mobile.png" alt="Admin menu on mobile" width="300">
+</p>
+
+## Booking flow
+
+```mermaid
+flowchart LR
+    A[Choose service] --> B[Choose stylist]
+    B --> C[Pick date and time]
+    C --> D[Enter details]
+    D --> E[Confirm booking]
+    E --> F[Download PDF]
+    F --> G([Pending until salon confirms])
+```
+
+<details>
+<summary><b>Booking rules</b></summary>
+
+- Time is divided into 30-minute slots (Asia/Colombo).
+- A stylist cannot be booked twice for the same time.
+- Past dates, closed hours and blocked dates cannot be selected.
+- A service must finish before closing time.
+
+</details>
+
+<details>
+<summary><b>Opening hours</b></summary>
+
+| Day | Hours |
+|---|---|
+| Monday to Saturday | 9.00 AM to 7.00 PM |
+| Sunday | 9.00 AM to 4.00 PM |
+
+</details>
 
 ## Tech stack
 
 | Area | Tools |
 |---|---|
-| Frontend | React, Vite, React Router, Tailwind CSS, Motion |
-| Database and auth | Firebase Firestore, Firebase Authentication |
+| Frontend | React, Vite, React Router |
+| Styling and animation | Tailwind CSS, Motion |
 | PDF and QR | @react-pdf/renderer, qrcode, html5-qrcode |
 | Hosting | Vercel |
 
 ## Getting started
 
-You need Node.js and a Firebase project.
+You need [Node.js](https://nodejs.org) installed.
 
 ```bash
 git clone https://github.com/<your-username>/<your-repo>.git
@@ -41,39 +119,14 @@ npm install
 npm run dev
 ```
 
-Create a `.env` file in the project root:
-
-```env
-VITE_FIREBASE_API_KEY=
-VITE_FIREBASE_AUTH_DOMAIN=
-VITE_FIREBASE_PROJECT_ID=
-VITE_FIREBASE_APP_ID=
-```
-
-## Firebase setup
-
-1. Create a Firestore database.
-2. Enable **Email/Password** sign-in under Authentication.
-3. Publish the project's Firestore security rules.
-4. Add your first admin user in Authentication, then create a document in the `admins` collection using that user's UID as the document ID.
-
-The admin portal is at `/admin/login`.
-
-## Booking rules
-
-- Time is divided into 30-minute slots (Asia/Colombo).
-- A stylist cannot be booked twice for the same time.
-- Past dates, closed hours and blocked dates cannot be selected.
-- A service must finish before closing time.
-- New bookings stay **Pending** until the salon confirms them.
-
-## Opening hours
-
-| Day | Hours |
-|---|---|
-| Monday to Saturday | 9.00 AM to 7.00 PM |
-| Sunday | 9.00 AM to 4.00 PM |
-
 ## Deployment
 
-Import the repository into Vercel, add the four environment variables above, and deploy. Then restrict the Firebase API key to your domain.
+Import the repository into Vercel and deploy.
+
+---
+
+<div align="center">
+
+If you like this project, give it a ⭐
+
+</div>
