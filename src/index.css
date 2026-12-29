@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-cocoa: #4a2618;
+  --color-chestnut: #8b4a2b;
+  --color-caramel: #b9825a;
+  --color-sand: #e6d3c1;
+  --color-cream: #f8f1ea;
+  --color-espresso: #2a1a14;
+  --color-white: #ffffff;
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+:root {
+  --color-cocoa: #4a2618;
+  --color-chestnut: #8b4a2b;
+  --color-caramel: #b9825a;
+  --color-sand: #e6d3c1;
+  --color-cream: #f8f1ea;
+  --color-espresso: #2a1a14;
+  --color-white: #ffffff;
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-cream);
+  color: var(--color-espresso);
+  font-family: var(--font-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+*::selection {
+  background: color-mix(in srgb, var(--color-caramel) 35%, white);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+iframe {
+  border: 0;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.section-label {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-chestnut);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(14px);
+}
+
+.card-surface {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(139, 74, 43, 0.12);
+  box-shadow: 0 20px 55px rgba(74, 38, 24, 0.08);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.95rem 1.45rem;
+  background: var(--color-chestnut);
+  color: var(--color-white);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  box-shadow: 0 18px 36px rgba(139, 74, 43, 0.24);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--color-chestnut) 88%, black);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 999px;
+  padding: 0.95rem 1.45rem;
+  border: 1px solid rgba(139, 74, 43, 0.25);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--color-espresso);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-1px);
+  border-color: rgba(139, 74, 43, 0.44);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.field {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgba(139, 74, 43, 0.16);
+  background: rgba(255, 255, 255, 0.92);
+  padding: 0.95rem 1rem;
+  color: var(--color-espresso);
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.field:focus {
+  border-color: rgba(139, 74, 43, 0.55);
+  box-shadow: 0 0 0 4px rgba(185, 130, 90, 0.18);
+}
+
+.field::placeholder {
+  color: rgba(42, 26, 20, 0.52);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.badge-neutral {
+  background: rgba(230, 211, 193, 0.7);
+  color: var(--color-cocoa);
+}
+
+.badge-success {
+  background: rgba(76, 122, 70, 0.12);
+  color: #2f5f31;
+}
+
+.badge-warning {
+  background: rgba(185, 130, 90, 0.18);
+  color: var(--color-chestnut);
+}
+
+.badge-danger {
+  background: rgba(160, 54, 37, 0.12);
+  color: #8a342b;
+}
+
+.soft-divider {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, rgba(139, 74, 43, 0), rgba(139, 74, 43, 0.18), rgba(139, 74, 43, 0));
+}
+
+.pattern-ring {
+  position: absolute;
+  inset: auto auto -2rem -2rem;
+  height: 8rem;
+  width: 8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(185, 130, 90, 0.24);
+}
+
+.shadow-soft {
+  box-shadow: 0 26px 60px rgba(74, 38, 24, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
